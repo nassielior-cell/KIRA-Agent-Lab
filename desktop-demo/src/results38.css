@@ -1,0 +1,37 @@
+/* SPDX-License-Identifier: MPL-2.0 */
+.noir33 .display38,.noir33 .doc38{margin-block:10px;padding:14px;background:var(--hover);border:1px solid var(--edge);border-radius:18px;max-width:100%;font-variant-numeric:tabular-nums}
+.noir33 .doc38 .display38{background:none;padding:0;border:none}
+.noir33 .line38{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.noir33 .display38 button{border-radius:24px;gap:5px;padding:6px 11px;line-height:1.25}
+.noir33 .display38 .kline button[aria-pressed=true]{background:var(--ui-text-primary);color:var(--ui-bg-primary)}
+.noir33 .metric38{border-block-start:1px solid var(--edge);padding-top:8px;margin-top:8px}
+.noir33 .focus38{display:flex;align-items:flex-start;flex-direction:column;padding:9px 0;max-width:100%;line-height:1.3}
+.noir33 .focus38 span{font-size:13px;color:var(--ui-text-secondary)}
+.noir33 .focus38 strong{font-size:28px;letter-spacing:-.025em;font-variant-numeric:tabular-nums}
+.noir33 .plot38{position:relative;height:158px;margin-block:4px 8px}
+.noir33 .plot38 svg{width:100%;height:calc(100% - 21px);position:absolute;top:0;left:0;pointer-events:none}
+.noir33 .targets38{display:flex;position:absolute;inset:0}
+.kteam.noir33 .plot38 button{flex:1 1 0;justify-content:center;align-items:flex-end;min-width:0;border:0;border-radius:4px;background:transparent;cursor:crosshair;padding:0;touch-action:pan-y}
+.noir33 .plot38 button span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px;min-width:0}
+.noir33 .plot38 button[aria-pressed=false]{color:var(--ui-text-secondary)}
+.noir33 .grid38,.noir33 .plain38{max-height:260px;overflow:auto;margin-top:8px}
+.noir33 .plain38{white-space:pre-wrap;unicode-bidi:plaintext;overflow-wrap:anywhere}
+.noir33 .grid38 table{width:100%;border-collapse:collapse;font-size:14px}
+.noir33 .grid38 :is(th,td){padding:7px 11px;text-align:start;white-space:nowrap;border-bottom:1px solid var(--edge)}
+.noir33 .grid38 th{position:sticky;top:0;background:var(--ui-bg-primary)}
+.noir33 .grid38 tr:hover{background:var(--hover)}
+.noir33 .kpermit button:last-child{color:var(--ui-text-primary);background:var(--hover);border:1px solid var(--edge)}
+.noir33 .kpermit button{justify-content:center;min-width:92px}
+.noir33 footer .docchoices38{margin-block:4px 8px;border-bottom:1px solid var(--edge);padding-block-end:6px}
+.noir33 .doc38 small{white-space:normal}
+.noir33 .notes38{margin-block:6px;color:var(--ui-text-secondary);font-size:13px}.noir33 .notes38 summary{cursor:pointer}.noir33 .notes38 .plain38{color:var(--ui-text-primary)}
+
+.kteam dialog.zoom59{position:fixed;inset:0;margin:auto;width:min(900px,90vw);height:fit-content;max-height:88vh;padding:16px;border-radius:18px;border:1px solid #8886;background:light-dark(#fff,#171717);color:light-dark(#161616,#fff)}
+.kteam .zoom59::backdrop{background:#000b}
+.kteam .magnify59{max-height:70vh;overflow:auto;margin-top:8px}
+.kteam .magnify59 img{display:block;height:auto;object-fit:contain}
+.kteam .fileCard59{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin:10px 0;padding:12px;border:1px solid #8885;border-radius:14px}
+.kteam .fileCard59>div{flex:1 1 210px;display:grid;gap:4px}
+.kteam .fileCard59 bdi{overflow-wrap:anywhere}
+.kteam .blankSheet59 .grid38 :is(td,th){border:1px solid var(--edge);text-align:center;min-width:48px}
+.kteam .fileCard59 small[dir]{text-align:start}

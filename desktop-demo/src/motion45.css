@@ -1,0 +1,120 @@
+/* SPDX-License-Identifier: MPL-2.0 */
+.kteam .mark45{display:inline-grid;place-items:center;flex:none;vertical-align:middle;line-height:1;color:inherit}
+.kteam .mark45 img{border-radius:22%;object-fit:contain}
+.kteam .mark45 svg{height:100%;width:100%}
+.kteam .mark45[data-mark="googledrive"]{color:#54bd86}
+.kteam .mark45[data-mark="googlegemini"],.kteam .mark45[data-mark="googlecalendar"],.kteam .mark45[data-mark="googledocs"]{color:#80aeff}
+.kteam .mark45[data-mark="nvidia"]{color:#86c600}
+.kteam .face45{isolation:isolate;touch-action:manipulation;cursor:pointer;--pace45:calc(var(--beat45)*1s)}
+.kteam .gesture45,.kteam .body45,.kteam .face45 svg{display:block;width:100%;height:100%;transform-origin:50% 64%}
+.kteam .face45 .gaze45{transform-origin:26px 24px}
+.face45.idle[data-idle=stretch] .body45{animation:stretch45 var(--pace45)}
+.face45.idle[data-idle=lean] .body45{animation:tilt45 calc(var(--pace45)*1.3)}
+.face45.idle[data-idle=glance] .gaze45{animation:peek45 calc(var(--pace45)*1.2)}
+.face45.idle[data-idle=tilt] .body45{animation:nod45 var(--pace45)}
+.face45[data-motion=drift].idle .body45{animation:float45 calc(var(--pace45)*3.2) infinite ease-in-out}
+.face45[data-motion=spring].idle[data-idle=settle] .body45{animation:bob45 var(--pace45)}
+.face45[data-motion=subtle].idle .body45{animation:none}
+.face45.read .gaze45{animation:read45 calc(var(--pace45)*1.8) infinite}
+.face45.search .gaze45{animation:peek45 calc(var(--pace45)*1.52) infinite}
+.face45.search .body45,.face45.wait .body45{animation:tilt45 calc(var(--pace45)*3) infinite}
+.face45.wait .gaze45{animation:wait45 calc(var(--pace45)*2.4) infinite}
+.face45.think .body45{animation:think45 calc(var(--pace45)*1.8) infinite}
+.face45.work .body45,.face45.speak .body45{animation:nod45 calc(var(--pace45)*1.23) infinite}
+.face45.work .gaze45{animation:focus45 calc(var(--pace45)*1.34) infinite}
+.face45.success .body45,.face45[data-touch=bob] .gesture45{animation:bob45 .68s}
+.face45.error .body45,.face45[data-touch=squint] .gesture45{animation:shake45 .54s}
+.face45[data-touch=smile] .gesture45{animation:tilt45 .59s}
+.face45[data-touch=surprise] .gesture45{animation:stretch45 .62s}
+.face45[data-touch=dodge] .gesture45{animation:dodge45 .68s}
+.face45[data-touch=blink] .gesture45{animation:nod45 .65s}
+.face45.paused45 *{animation:none!important;transition:none!important}
+@keyframes stretch45{35%{transform:scale(.9,1.13)}62%{transform:scale(1.08,.93)}}
+@keyframes tilt45{38%{transform:rotate(-9deg)}77%{transform:rotate(5deg)}}
+@keyframes nod45{35%{transform:translateY(3%) scale(1.04,.94)}65%{transform:translateY(-2%) scale(.98,1.03)}}
+@keyframes float45{50%{transform:translateY(-6%) rotate(4deg)}}
+@keyframes peek45{20%,38%{transform:translate(-3px,-2px)}58%,80%{transform:translate(3px,1px)}}
+@keyframes read45{0%,100%{transform:translate(3px,-2px)}38%{transform:translate(-3px,-2px)}46%{transform:translate(3px,2px)}85%{transform:translate(-3px,2px)}}
+@keyframes wait45{55%,85%{transform:translate(3px,-1px)}}
+@keyframes think45{35%{transform:rotate(6deg) scale(1.07,.9)}72%{transform:rotate(-3deg) scale(.95,1.06)}}
+@keyframes focus45{20%,65%{transform:translateY(4px) scaleY(.9)}}
+@keyframes bob45{24%{transform:scale(1.1,.87)}51%{transform:translateY(-11%) rotate(-7deg)}78%{transform:scale(1.05,.94)}}
+@keyframes shake45{30%{transform:translateX(4%) rotate(4deg)}62%{transform:translateX(-4%) rotate(-4deg)}}
+@keyframes dodge45{20%,64%{transform:translateX(-12%) rotate(-15deg)}85%{transform:rotate(6deg)}}
+@media(prefers-reduced-motion:reduce){.face45 *{animation:none!important;transition:none!important}}
+.kteam .services42 .service45{display:grid;gap:8px;min-width:0;padding:13px;border-radius:16px;border:1px solid light-dark(#16161620,#ffffff20);background:light-dark(#16161604,#ffffff04)}
+.kteam .service45 .serviceTop45{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.kteam .service45 .serviceTop45 b{flex:1;min-width:120px}
+.kteam .service45 .access45{line-height:1.55;font-size:12px;color:light-dark(#343434,#cfcfd3)}
+.kteam .service45 .link42{flex-wrap:wrap;align-items:start;gap:7px}
+.kteam .service45 .link42 button{white-space:normal;height:auto;text-align:start}
+.kteam .service45 .link42>.steps44{width:100%;display:grid;gap:9px;padding:12px;border-inline-start:2px solid light-dark(#16161666,#fff6)}
+.kteam .service45 .link42>.line42{width:100%}
+.kteam .service45 .link42>.line42 b{flex:1}
+.kteam .service45 details>summary{padding:7px 10px;font-size:12px}
+.kteam .service45 .facts42{padding:4px}
+.kteam .kline.metrics45{gap:10px;display:flex;flex-wrap:wrap}
+.kteam .metrics45>span{padding:6px 10px;border-radius:14px;background:#8882}
+.kteam .look44 .avatar43{flex-shrink:0}
+.kteam .look44 button{max-width:100%}
+.kteam .look44 .kline button:has(.face45){padding:5px}
+.kteam .look44 .kline>button:has(.face45) .face45{pointer-events:none}
+.kteam .popover42 .list42 button>.mark45{flex-shrink:0}
+.kteam .column45{display:grid;gap:6px}
+.kteam .service45 .link42 button:not(:disabled):hover{background:light-dark(#16161618,#ffffff18)}
+
+.kteam .face45 svg{transition:transform .48s cubic-bezier(.2,.9,.3,1.22)}
+.kteam .krow small:has(.current45){display:block}
+.kteam .service45 small,.kteam .facts42 small,.kteam .drop33 small,.kteam .item40 small,.kteam .org32 small,.kteam .service45 button,.kteam .link42 small{white-space:normal;overflow-wrap:anywhere;overflow:visible;text-overflow:clip}
+.kteam .service45 .access45{display:block;line-height:1.5}
+.kteam .service45 .serviceTop45 small{max-width:100%}
+.kteam .service45 .link42 button{padding:6px 10px;background:light-dark(#1616160a,#ffffff0a);border:1px solid light-dark(#16161617,#ffffff17);border-radius:12px}
+.kteam .service45 .link42 button:hover{border-color:light-dark(#16161645,#ffffff45)}
+.kteam .krow .face45 span,.kteam .knode .face45 span{overflow:visible}
+.kteam .mark45 svg{display:block}
+.kteam .face45 .body45 svg{max-width:none}
+.kteam .service45>.link42{align-self:start}
+.kteam .service45 .steps44{line-height:1.6}
+.kteam .service45 .steps44>b{font-size:14px}
+
+.kteam .providers45{margin-top:16px;border:1px solid light-dark(#1616161a,#ffffff1a);border-radius:14px;padding:12px}
+.kteam .providers45 small{white-space:normal}
+.kteam .providers45 .cards40>div{padding:9px;border-radius:12px;background:light-dark(#16161607,#ffffff07);flex-wrap:wrap}
+.kteam .providers45 .cards40>div small{margin-inline-start:auto}
+
+/* Activity belongs to the current broker receipt. Animation never changes the receipt. */
+.kteam .presence54{position:relative;display:inline-flex;align-items:center;flex:0 0 auto;overflow:visible}
+.kteam .krow[data-activity]{box-shadow:inset 0 0 0 1px light-dark(#16161630,#ffffff30);background:light-dark(#16161611,#fff1)}
+.kteam .dots54{display:inline-flex;align-items:center;gap:3px;line-height:1;white-space:nowrap;pointer-events:none}
+.kteam .presence54>.dots54{position:absolute;inset-inline-end:-7px;bottom:-2px;padding:4px 5px;border-radius:99px;background:light-dark(#efefef,#202023);border:1px solid light-dark(#16161636,#ffffff36)}
+.kteam .dots54 i{display:block;width:4px;height:4px;background:light-dark(#161616,#fafafa);border-radius:50%;animation:send54 1.16s ease-in-out infinite;animation-delay:var(--shift54)}
+.kteam .dots54 i:nth-child(2){animation-delay:calc(var(--shift54) + .14s)}
+.kteam .dots54 i:last-child{animation-delay:calc(var(--shift54) + .28s)}
+.kteam .dots54.wait i,.kteam .dots54.approval i{animation-name:patient54;animation-duration:2.25s}
+.kteam .dots54.paused54 i,.kteam .paused45+.dots54 i,.kteam.quiet33 .dots54 i{animation:none}
+@keyframes send54{0%,54%,100%{opacity:.48;transform:translateY(0)}27%{opacity:1;transform:translateY(-2px)}}
+@keyframes patient54{0%,100%{opacity:.36}45%{opacity:.96}}
+.kteam .pulse54{display:grid;gap:5px;flex:none;border:1px solid light-dark(#16161624,#ffffff24);background:light-dark(#f8f8f8,#161619);border-radius:15px;padding:10px 13px;max-height:min(31vh,264px);min-width:0;overflow:auto;line-height:1.4;font-size:12px}
+.kteam .rail54,.kteam .facts54{display:flex;gap:8px;align-items:center;flex-wrap:wrap;min-width:0}
+.kteam .pulse54 .rail54 button{display:inline-flex;padding:4px 8px;gap:7px;align-items:center;font-size:12px;min-height:25px;height:auto;background:transparent;border:1px solid light-dark(#16161622,#ffffff22);border-radius:99px}
+.kteam .rail54 button[aria-pressed=true]{border-color:light-dark(#161616aa,#fffa);background:light-dark(#16161611,#fff1)}
+.kteam .rail54 .jump54{margin-inline-start:auto}
+.kteam .pulse54 .summary54,.kteam .pulse54 summary{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:light-dark(#343434,#dbdbdf)}
+.kteam .pulse54 summary{cursor:pointer;padding-block:4px}
+.kteam .pulse54 article{border-top:1px solid light-dark(#16161622,#fff2);padding-block:6px;white-space:pre-wrap;overflow-wrap:anywhere}
+.kteam .pulse54 small,.kteam .facts54{color:light-dark(#484848,#bdbdc3)}
+.kteam .facts54 code{color:light-dark(#161616,#fff);font-size:11px;background:light-dark(#16161610,#ffffff10);border-radius:6px;padding:2px 6px}
+.kteam .facts54 span{max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* Keep the original idle, reading and tap behaviours. A single small working
+   gesture is triggered after a variable pause, never by network requests. */
+.kteam .face45:is(.think,.work) :is(.body45,.gaze45){animation:none}
+.kteam .face45:is(.think,.work)[data-idle=up54] .gaze45{animation:kiraLook54 1.85s ease-in-out}
+.kteam .face45:is(.think,.work)[data-idle=tilt54] .body45{animation:kiraLean54 1.96s ease-in-out}
+.kteam .face45:is(.think,.work)[data-idle=focus54] .gaze45{animation:kiraFocus54 1.52s ease-in-out}
+.kteam .face45:is(.think,.work)[data-idle=idea54] .gaze45{animation:kiraLift54 1.82s ease-in-out}
+@keyframes kiraLook54{42%,58%{transform:translate(.6px,-1.55px)}}
+@keyframes kiraLean54{50%{transform:rotate(-2deg) translateY(-.35px)}}
+@keyframes kiraFocus54{48%{transform:scaleY(.89)}}
+@keyframes kiraLift54{40%,56%{transform:translateY(-.8px) scaleY(1.075)}}
+@media(prefers-reduced-motion:reduce){.kteam .dots54 i{animation:none}}

@@ -1,0 +1,17 @@
+/* SPDX-License-Identifier: MPL-2.0 */
+.kteam .kscroll article :is(.kquestion,.kreply,.kreply *):not(button,svg,input,textarea,select){user-select:text;-webkit-user-select:text}
+.kteam .msg59{display:flex;align-items:center;gap:3px;min-height:29px;color:inherit;flex-wrap:wrap;font-size:12px;margin-block:3px 10px}
+.kteam .msg59[data-side=prompt]{justify-content:flex-end}
+.kteam .msg59 button{display:inline-flex;gap:4px;align-items:center;justify-content:center;padding:5px;border:none;background:none;color:inherit;opacity:.76;min-height:28px;min-width:28px;font-size:12px}
+.kteam .msg59 button:disabled{opacity:.36}
+.kteam .msg59 button:is(:focus-visible,:hover):enabled,.kteam .pick59 button[aria-pressed=true]{background:color-mix(in srgb,currentColor 11%,transparent);opacity:1}
+.kteam .msg59 svg{width:15px;height:15px}
+.kteam .drop33 .pick59{display:block;flex-basis:100%;padding:4px;margin-block:3px;max-width:100%;overflow-wrap:anywhere}
+.kteam .drop33 .pick59>summary{cursor:pointer;display:list-item;list-style:revert;padding:5px}
+.kteam .drop33 .pick59>div{display:flex;flex-direction:column;max-height:35vh;overflow:auto;gap:3px;padding:4px}
+.kteam .drop33 .pick59 button{font-size:13px;text-align:start;white-space:normal;height:auto;padding:8px 10px}
+.kteam .drop33 .pick59 button:disabled{opacity:.7}
+
+.kteam .msg59.audioDock59{gap:9px;margin:0 0 6px;min-height:34px;padding:2px 6px;justify-content:center;border-bottom:1px solid color-mix(in srgb,currentColor 16%,transparent)}
+.kteam .audioDock59 button{gap:6px;min-height:32px;padding:5px 9px;opacity:1;background:color-mix(in srgb,currentColor 7%,transparent)}
+.kteam .audioDock59 button:focus-visible{outline:2px solid currentColor;outline-offset:1px}

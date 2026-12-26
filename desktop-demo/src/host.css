@@ -1,0 +1,132 @@
+/* SPDX-License-Identifier: MPL-2.0 */
+
+:root{color-scheme:light dark;font:14px/1.4 'Segoe UI',sans-serif}
+*{box-sizing:border-box}
+body,h1,h2,h3,p{margin:0}
+body{height:100vh;display:flex;flex-direction:column}
+#root .kteam{--caption51:4px}
+#root [lang=en] textarea:placeholder-shown{direction:ltr}
+#root{min-height:0;flex:1}
+button,input,select,textarea{font:inherit;color:inherit;background:none;border:none}
+button,summary{cursor:pointer}
+button:disabled{cursor:default}
+svg{vertical-align:middle}
+body{height:100dvh}
+#root{display:flex;flex-direction:column}
+#root .kteam{height:auto;flex:1}
+#notice{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;padding:8px 18px;background:#15151a;color:#ddd}
+#notice b{margin-inline-end:auto;color:white;letter-spacing:.03em}
+#notice span{color:#aee4d0}
+#notice a{color:inherit;text-underline-offset:3px}
+#notice button{color:#fff;border:1px solid #666;border-radius:7px;padding:4px 10px}
+#notice button:hover{border-color:#fff}
+#root :focus-visible{outline:2px solid currentColor;outline-offset:1px}
+#root .kteam [role=status]{height:auto;text-align:start}
+#root .kteam .models59{width:100%}
+#root .kteam .models59 small{white-space:normal}
+#root .kteam .models59 select{max-width:100%}
+.kteam [role=status]{overflow-wrap:anywhere}
+@media(max-width:880px){
+  #notice{gap:2px 12px;padding:6px 10px;font-size:13px}
+  #notice span{order:2;flex-basis:100%;text-align:center}
+  #notice a{padding-block:7px}
+  #notice button{min-height:34px}
+  #root .kteam{--caption51:0px;font-size:15px;overflow-wrap:anywhere}
+  #root .kteam :is(button,summary,select){font-size:14px;min-height:39px}
+  #root .kteam :is(input,textarea,select){max-inline-size:100%;font-size:16px}
+  #root .kteam small{white-space:normal;overflow-wrap:anywhere;text-overflow:clip;font-size:13px;line-height:1.45}
+  #root .kteam .roster{background:var(--ui-bg-primary);color:inherit;border:1px solid var(--edge);border-radius:20px;width:min(90%,380px);max-height:85dvh;padding:6px}
+  #root .roster::backdrop{background:#081414a6}
+  #root .kteam .roster aside{display:flex;flex-direction:column;width:100%;max-height:none;padding:8px;gap:5px;background:none;border:0}
+  #root .kteam .roster .krow{width:100%;min-width:0;gap:14px;padding:10px}
+  #root .kteam .roster .krow b{white-space:normal}
+  #root .kteam .closeRoster{align-self:flex-end}
+  #root .kteam .head33{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:9px}
+  #root .head33>.presence54{display:none}
+  #root .kteam .openRoster{font-weight:600;border:1px solid var(--edge);padding:6px 10px}
+  #root .kteam .head33 strong{display:block;overflow-wrap:anywhere}
+  #root .head33 small{max-width:none}
+  #root .kteam .model33{max-width:100%;margin:0}
+  #root .kteam .model33 summary{padding:7px;gap:6px}
+  #root .model33 .drop33{top:46px;max-width:100%;padding:14px;min-width:min(100%,310px);max-height:59dvh}
+  #root .kteam main{overflow-y:auto;padding:8px;gap:5px}
+  #root .kteam main header{padding-top:2px}
+  #root .kteam nav.kline:not(:has(details[open])){display:flex;flex-wrap:wrap;gap:3px;margin:5px 0 0;padding-bottom:6px;overflow:visible}
+  #root .kteam nav.kline>button{flex:1 0 auto;justify-content:center;padding:6px 8px;gap:4px;white-space:normal}
+  #root .kteam button.pulse33{padding:5px 10px;flex-wrap:wrap;gap:6px}
+  #root .kteam .pulse33>span:not(.face33){white-space:normal;flex-basis:100px;overflow-wrap:anywhere}
+  #root .kteam .kscroll{scrollbar-gutter:auto;min-height:min(115px,20dvh);padding:0 4px}
+  #root .kteam main[data-chat59]>.kscroll{padding:0 5px}
+  #root .kteam main[data-chat59]>.kscroll article{margin-bottom:10px}
+  #root .kteam main[data-chat59]>footer{padding:8px;border-radius:16px}
+  #root .kteam footer .kline{gap:6px}
+  #root .kteam footer .kline>button{padding:6px 14px;border:1px solid var(--edge)}
+  #root .kteam .write42 textarea{padding:8px;height:60px}
+  #root .kteam .write42 textarea:placeholder-shown:not(:focus){height:43px}
+  #root .kteam [role=status]{flex-shrink:0;font-size:13px;min-height:20px}
+  #root .kteam [data-cell59]{display:block;width:39px;flex:0 0 39px}
+  #root .kteam .staff59 li>div{min-width:0;flex:1}
+  #root .kteam .staff59 li{border-bottom:1px solid var(--edge);padding-block:10px;align-items:flex-start}
+  #root .kteam .staff59 li>div>bdi{font-weight:600}
+  #root .kteam .staff59 li>div>div{font-size:14px}
+  #root .kteam .staffHead59{flex-wrap:wrap;gap:5px}
+  #root .kteam .display38{padding:10px}
+  #root .kteam .grid38 :is(th,td){white-space:normal;overflow-wrap:anywhere;padding:7px 9px}
+  #root .kteam .display38 .line38{gap:3px}
+  #root .kteam .kpermit{max-height:none!important;overflow:visible}
+  #root .kteam .kpermit p{max-height:none!important}
+  #root .kteam main:has(.kpermit)>footer{display:none}
+  #root .kteam .kpermit button{margin:3px}
+  #root .kteam :is(.keditor,.look44,.threads44,.threads44 section,.threads44 .thread44){grid-template-columns:minmax(0,1fr);padding:8px;min-width:0}
+  #root .kteam .keditor>*{min-width:0}
+  #root .kteam .look44 .kline{gap:6px}
+  #root .kteam .look44 button{padding:6px 9px}
+  #root .kteam .look44 button.swatch44{padding:7px}
+  #root .kteam .keditor label{min-height:34px}
+  #root .kteam .keditor input[type=checkbox]{width:18px;height:18px;vertical-align:middle}
+  #root .kteam .columns44{grid-template-columns:minmax(0,1fr)}
+  #root .kteam .columns44>section{max-height:none}
+  #root .kteam .filters44>label{display:grid;min-width:0;width:100%}
+  #root .kteam .threads44 :is(input,select){width:100%;min-width:0}
+  #root .kteam .app44,.kteam .event44{min-width:0}
+  #root .kteam .reporting{padding:6px 10px 16px}
+  #root .kteam .reporting button{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;width:100%;margin-top:14px;background:var(--hover);border:1px solid var(--edge);padding:12px;text-align:start;position:relative}
+  #root .kteam .reporting .report{margin-inline-start:24px;width:calc(100% - 24px)}
+  #root .reporting .report:before{content:"";width:12px;border-block-end:1px solid currentColor;border-inline-start:1px solid currentColor;position:absolute;inset-inline-start:-14px;top:-16px;height:calc(50% + 16px);opacity:.4}
+  #root .reporting .report:has(+.report):after{content:"";height:50%;border-inline-start:1px solid currentColor;position:absolute;inset-inline-start:-14px;bottom:0;opacity:.4}
+  #root .reporting button strong{font-size:17px}
+  #root .reporting button small{margin:2px 0 7px}
+  #root .kteam .wall33 :is(.cap33,.edge33,.now33,.meta33){flex-wrap:wrap}
+  #root .wall33 .now33>span{flex-basis:180px}
+  #root .wall33 .edge33 span:nth-child(2){flex-basis:120px}
+  #root .kteam .wall33 section{padding:9px}
+  #root .wall33 .bar33{grid-template-columns:minmax(0,1fr) minmax(35px,1fr) 22px minmax(0,1fr);gap:5px}
+  #root .wall33 meter{min-width:0}
+  #root .kteam .agent33{grid-template-columns:auto minmax(0,1fr);min-width:0}
+  #root .kteam .wall33 .metrics33{gap:7px}
+  #root .wall33 .metrics33>div{padding:10px}
+  #root .kteam .step34{padding:11px}
+  #root .chain34 .step34 span{min-width:0}
+}
+@media(max-width:410px){
+  #notice{gap:2px 8px;padding:4px 7px}
+  #notice button{padding:4px 8px}
+  #root .kteam .openRoster{padding:6px 9px}
+  #root .kteam .head33{gap:6px}
+  #root .kteam nav.kline>button{padding:6px 7px}
+  #root .kteam .model33 summary svg:first-child{display:none}
+}
+@media(max-width:620px){
+  #root .kteam .chain34{display:grid;grid-template-columns:minmax(0,1fr);gap:7px}
+}
+#root .kteam .krow small{white-space:normal;overflow-wrap:anywhere;text-overflow:clip}
+#root .kteam .krow b{overflow-wrap:anywhere}
+#root .kteam .drop33{background:light-dark(#f7f7f7,#222226)}
+@media(max-width:880px) {
+  #root .kteam .graph33{display:flex;flex-direction:column;gap:10px}
+  #root .graph33 .line33{display:none}
+  #root .kteam .graph33 .agent33{width:100%;transition:none!important;transform:none!important}
+  #root .kteam .pulse33>span{flex:0 0 auto}
+  #root .kteam .pulse33>span:not(.face33){flex:1 1 115px}
+  #root .kteam .pulse33>.avatar43{flex:0 0 24px}
+}

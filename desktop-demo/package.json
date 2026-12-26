@@ -1,0 +1,15 @@
+{
+  "private": true,
+  "name": "kira-team-isolated-demo",
+  "scripts": {
+    "test": "esbuild tests.ts --platform=node --bundle --format=esm --jsx=automatic --loader:.css=empty --packages=external --outfile=dist/tests.mjs && node dist/tests.mjs",
+    "build": "esbuild src/index.tsx --bundle --jsx=automatic --minify --outdir=dist --legal-comments=eof"
+  },
+  "dependencies": {
+    "esbuild": "0.25.12",
+    "lucide-react": "0.577.0",
+    "motion": "12.43.0",
+    "react": "19.3.0",
+    "react-dom": "19.3.0"
+  }
+}

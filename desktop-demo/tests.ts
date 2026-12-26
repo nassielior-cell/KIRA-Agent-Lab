@@ -1,0 +1,67 @@
+// SPDX-License-Identifier: MPL-2.0
+import assert from 'node:assert/strict'
+import { fixture, task, type Snapshot } from './src/fixture'
+import { markdown38 } from './src/data38'
+import { activity45 } from './src/Motion45'
+import trace from './src/trace.json'
+
+const lead='kira-lead'
+const reviewer='demo-reviewer'
+const api=fixture(10)
+let current:Snapshot
+const read=()=>current
+const un=api.listen(s=>current=s)
+const send=(op:string,extra:Record<string,unknown>={})=>api.send({op,agent:lead,...extra})
+const delay=()=>new Promise(resolve=>setTimeout(resolve,50))
+send('state')
+assert.equal(read().profiles.length,3)
+assert.ok(!read().ticket)
+assert.equal(read().models59?.length,2)
+send('route',{model:'unknown'})
+assert.equal(read().profiles[0].route?.model,'Mock A')
+send('route',{model:'Mock B'})
+assert.equal(read().profiles[0].route?.model,'Mock B')
+send('send',{text:'Unsupported message'})
+assert.equal(read().profiles[0].history.at(-1)?.outcome,'error')
+assert.ok(!read().ticket)
+send('send',{text:task})
+const first=read().ticket!.id
+send('approve',{id:'wrong'})
+send('approve',{id:first,agent:reviewer})
+assert.equal(read().ticket?.id,first)
+send('deny',{id:first})
+assert.ok(!read().busy)
+assert.equal(read().profiles[0].history.at(-1)?.outcome,'stopped')
+send('send',{text:task})
+send('approve',{id:read().ticket!.id})
+assert.equal(activity45(read())[lead],'wait')
+assert.equal(activity45(read())[reviewer],'work')
+assert.deepEqual(read().runs34![0].nodes.map(n=>n.state),['done','running','waiting'])
+send('stop')
+await delay()
+assert.equal(read().team31?.jobs[0].state,'stopped')
+assert.equal(read().profiles[1].history.length,0)
+send('send',{text:task})
+send('approve',{id:read().ticket!.id})
+await delay()
+const result=read().profiles[0].history.at(-1)!
+assert.equal(result.outcome,'completed')
+assert.equal(result.reply,trace.review.text)
+assert.deepEqual(markdown38(result.reply)?.table.slice(1),[['Alpha','✗ 6 units'],['Beta','✓ 9 units']])
+assert.equal(trace.review.corrections,1)
+assert.equal(read().journal44?.events.at(-1)?.kind,'result')
+assert.equal(read().profiles[1].history.length,1)
+assert.deepEqual(read().runs34![0].nodes.map(n=>n.state),['done','done','verified'])
+assert.ok(!read().busy)
+assert.ok(!read().ticket)
+// Denying the next request must leave the previous run intact.
+send('send',{text:task})
+send('deny',{id:read().ticket!.id})
+assert.equal(read().team31?.jobs[0].state,'completed')
+assert.equal(read().runs34![0].phase,'completed')
+assert.equal(read().profiles[0].history.at(-1)?.outcome,'stopped')
+send('save',{profile:{...read().profiles[0],denied:['team']}})
+send('send',{text:task})
+assert.ok(!read().ticket)
+un()
+console.log('Offline scenario tests passed.')

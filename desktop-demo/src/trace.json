@@ -1,0 +1,55 @@
+{
+  "plan": {
+    "A": {
+      "wave": 1,
+      "missing": [],
+      "cycle": false,
+      "blocked": []
+    },
+    "B": {
+      "wave": 1,
+      "missing": [],
+      "cycle": false,
+      "blocked": []
+    },
+    "C": {
+      "wave": 2,
+      "missing": [],
+      "cycle": false,
+      "blocked": []
+    },
+    "D": {
+      "wave": null,
+      "missing": [
+        "X"
+      ],
+      "cycle": false,
+      "blocked": []
+    },
+    "E": {
+      "wave": null,
+      "missing": [],
+      "cycle": true,
+      "blocked": []
+    },
+    "F": {
+      "wave": null,
+      "missing": [],
+      "cycle": true,
+      "blocked": []
+    }
+  },
+  "ready": [
+    "A",
+    "B"
+  ],
+  "recipient": "Reviewer",
+  "task": "Minimum 8 units. Alpha offers 6 units. Beta offers 9 units.",
+  "review": {
+    "text": "Meets the identified criteria \u00b7 Beta\n\n| Option | minimum 8 units |\n| --- | --- |\n| Alpha | \u2717 6 units |\n| Beta | \u2713 9 units |",
+    "disputed": false,
+    "columns": 1,
+    "rows": 2,
+    "corrections": 1
+  }
+}

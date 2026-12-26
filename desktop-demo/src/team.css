@@ -1,0 +1,46 @@
+/* SPDX-License-Identifier: MPL-2.0 */
+.kteam{display:flex;height:100%;min-height:0;width:100%;overflow:hidden;font-size:14px;--edge:color-mix(in srgb,currentColor 13%,transparent);--hover:color-mix(in srgb,currentColor 7%,transparent);--select:color-mix(in srgb,#6098ee 17%,transparent)}
+.kteam aside{width:clamp(185px,24%,280px);border-inline-end:1px solid var(--edge);overflow:auto;padding:16px 10px}
+.kteam main{flex:1;min-width:0;display:flex;flex-direction:column;padding:14px 22px;gap:9px}
+.kteam .kline,.kteam button{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.kteam button{padding:7px 10px;border-radius:9px;cursor:pointer;font-size:13px}
+.kteam button:hover{background:var(--hover)}
+.kteam button[aria-pressed=true],.kteam .kquestion{background:var(--select)}
+.kteam .kprimary{background:#375bc7;color:white}
+.kteam .kprimary:hover{background:#284ebb}
+.kteam button:disabled{opacity:.43;cursor:default}
+.kteam .krow{width:100%;text-align:start;flex-wrap:nowrap;padding:12px 9px;margin-top:5px}
+.krow span{min-width:0;flex:1}
+.kteam small,.kteam .krow b{display:block;text-overflow:ellipsis;white-space:nowrap;overflow:hidden}
+.kteam small,.kteam [role=status]{font-size:12px;color:var(--ui-text-secondary);line-height:1.6}
+.kteam nav{margin-top:10px;border-bottom:1px solid var(--edge);padding-bottom:8px}
+.kteam textarea,.kteam input[type=search],.kteam select{background:var(--hover);padding:9px;border-radius:9px;width:100%;resize:vertical}
+.kteam input[type=color]{width:35px;height:32px}
+.kteam .kscroll{min-height:0;overflow:auto;flex:1;padding:5px 12px}
+.kteam article{max-width:790px;margin:0 auto 24px}
+.kquestion,.kreply{overflow-wrap:anywhere;line-height:1.65}
+.kquestion{white-space:pre-wrap;width:fit-content;max-width:85%;margin:10px auto 13px 0;border-radius:16px 16px 4px 16px;padding:10px 15px}
+.kreply{padding:8px 0}.kteam pre{direction:ltr;overflow:auto}
+.kteam footer,.kteam .kpermit,.kteam .kbranch{padding:10px;border-radius:15px;border:1px solid var(--edge)}
+.kteam .kpermit{background:var(--select)}.kpermit button{display:inline-flex!important;margin:5px}
+.kteam .kbranch{margin:9px 14px 4px 0}
+.keditor{display:grid;gap:14px;padding:12px;max-width:720px}
+.kteam h2{font-size:16px;font-weight:600;margin:15px 0}
+@media(max-width:880px){.kteam{flex-direction:column}.kteam aside{width:100%;display:flex;flex-shrink:0;padding:4px}.kteam .krow{min-width:168px}.kteam main{padding:8px;min-height:0}}
+.kteam{position:relative;--caption51:44px;padding-top:var(--caption51);box-sizing:border-box}
+.kteam>.titleDrag51{position:absolute;inset:0 0 auto;height:var(--caption51);-webkit-app-region:drag;app-region:drag;user-select:none}
+.kteam:has([aria-modal=true],[role=dialog],.p49menu)>.titleDrag51{-webkit-app-region:no-drag;app-region:no-drag}
+.kteam aside>.kline{justify-content:space-between}.kteam textarea:placeholder-shown{direction:rtl}.kteam .kprimary{flex-shrink:0}.kteam .kscroll{scrollbar-gutter:stable}.kteam .kline small{max-width:100%}.kteam small{unicode-bidi:plaintext}
+.kteam .knode{position:absolute;display:flex;width:220px;height:62px;border:1px solid var(--edge);background:var(--ui-bg-primary,Canvas);color:var(--ui-text-primary,CanvasText);border-radius:16px;align-items:center}.kteam .knode button{flex-wrap:nowrap;overflow:hidden}.kteam .knode span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.kteam .krow small{font-size:11.5px}.kteam .krow button{flex-shrink:0}
+@keyframes kwait{50%{opacity:.4}} .kwait{animation:kwait 1s infinite} @media(prefers-reduced-motion:reduce){.kwait{animation:none}}
+
+.org32 section{padding:12px;margin-block:10px;border:1px solid #9996;border-radius:10px}.org32 input[type=number]{width:72px}.org32 .kline{display:flex;flex-wrap:wrap;gap:10px}.org32 label{display:inline-flex;align-items:center;gap:5px;padding:5px}.org32 p{line-height:1.5;overflow-wrap:anywhere}.org32 button{margin:4px}.org32 details{margin:10px}
+/* Keep mathematical runs independent of adjacent Hebrew text and list markers. */
+.kteam .katex-display, .kteam .katex, .kteam .katex .katex-html {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+.kteam .katex .mord.text .hebrew_fallback {
+  direction: rtl;
+  unicode-bidi: isolate;
+}
