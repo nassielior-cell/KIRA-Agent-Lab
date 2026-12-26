@@ -74,3 +74,17 @@ nav a, .links a,.quick a,footer a{padding-block:6px}
 @media(max-width:750px){.utility{grid-template-columns:1fr;gap:14px}#tools img{max-width:390px}.utility .quick{gap:6px 16px}}
 @media(max-width:550px){header{padding:10px 0}header nav{order:3;width:100%;justify-content:space-between;font-size:15px}.minor{display:inline}.logo{font-size:19px}.hero .links{gap:10px 14px}}
 @media(max-width:370px){header nav{gap:5px;font-size:14px}.hero.project p{font-size:16px}}
+
+.art{aspect-ratio:8/5}.jump{row-gap:10px}.jump a{padding-block:7px}
+#watch video{width:100%;height:auto;display:block;aspect-ratio:1280/932;background:#10232a}
+#watch .line{gap:10px;flex-wrap:wrap}#watch .line a{font-size:16px}
+#watch .links{gap:10px 21px;margin:17px 0}
+.hero.project figcaption{line-height:1.4}.hero.project .links .primary{display:inline-block}
+#watch details{max-width:82ch}.lesson{max-width:74ch}.lesson strong{color:var(--ink)}
+#tour .picks button{min-height:42px}
+#practice li+li{margin-top:12px}#practice div{min-width:0}
+#practice h3{margin:0 0 8px}#practice p{margin:0 0 20px}
+#archive .gallery{margin-top:22px}
+#archive details[open]{padding-bottom:10px}
+#archive details summary{cursor:pointer}
+@media(max-width:600px){.hero.project{padding:24px 0}.hero.project h2{font-size:23px}#watch .links{align-items:flex-start}.hero.project p{font-size:17px}.hero.project .links{gap:5px 12px}.project figure{margin:0}#watch .line h2{font-size:27px}.jump{justify-content:flex-start}}

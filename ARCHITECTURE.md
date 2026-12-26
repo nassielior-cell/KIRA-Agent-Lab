@@ -1,30 +1,29 @@
-# From a task to a verdict
+# Architecture and core components
 
-The two programs share a synthetic example through a checked-in JSON file. The interface never calls Python. The agent names and offer quantities are fictional.
+## From five messages to a decision
 
-```text
-Synthetic chat table ── method59 ── workplan59 ── eligible rows A + B
-                                                      │
-teamview59 ── role / activity                     handoff59
-                                                      │ row A only
-                                      fixed worker + reviewer receipts
-                                                      │
-timing59 ── clock52 ── lab driver ── validate ── criteria59 ── result
-             SQLite in memory          │
-                           separate check of the same input
-                            insight59 ── method59.evaluate
-```
+| Start with | What to follow |
+| --- | --- |
+| [supplier_review.py](supplier_review.py) | Four offers and one brief. The fixture supplies structured fields and two readings. It deliberately accepts Luma Bay’s delivery on the first pass. |
+| [workplan59.order](workplan59.py) | Computes independent waves. Inbox and Quotes can start together. Review requires both. Lead drafts after Review. This calculation schedules no real workers. |
+| [criteria59.review](criteria59.py) | Checks quoted evidence in the correct supplier’s text, verifies numerical units and direction against the supplied operators, and compares the two readings. An unspecified battery life remains unknown. See [K2](KNOWN_ISSUES.md) for the limit of agreement. |
+| [reviews.json](desktop-demo/src/reviews.json) | Saved planner levels, structured offers and deduplicated decision cells for every supported input pair. Regenerate with `python -B supplier_review.py --write`. |
+| [review.ts](desktop-demo/src/review.ts) | Looks up the Python check, independently verifies all cells, prices exactly 24 units and ranks confirmed matches by total. A stale or inconsistent row blocks the result. |
+| [ReviewDesk.tsx](desktop-demo/src/ReviewDesk.tsx) | Drives the timed walkthrough, permission gate, bilingual messages, comparison, draft and local decision. Editing clears the decision. |
+| [TeamView59](desktop-demo/src/TeamView59.tsx), [Motion45](desktop-demo/src/Motion45.tsx), [results38](desktop-demo/src/results38.tsx) | Render reply states, infer waiting roles from dependencies and display tables or charts. On small screens the host lays out the same comparison as a list. |
 
-1. Start at `demo.TABLE`. C needs both A and B. D lacks an input. E and F form a cycle. Change a dependency in your local fixture and compare the waves printed by demo.py.
-2. In `journey.prepare`, the fixture explicitly requests A. The ticket binds the request, selected row, conversation and participants. If the source changes, authorization must fail. A digest here checks consistency only. There is no identity service or dispatch.
-3. `mock_provider` returns invented usage, process metadata and replies. The validator checks them against the expected ledger. These records cannot demonstrate operating-system isolation. `criteria59` corrects a vote accepting 6 units against a minimum of 8. Beta at 9 meets the threshold. A separate structured check yields `["fail", "ok"]`. Its operator was chosen by the fixture.
-4. `journey.run` advances a fake clock and supplies the result to the reminder store. Expect ready → paused → ready → running → completed. Calling claim only changes the database. No task thread exists. A new process resets everything. Try `python -B -m unittest test_journey.Schedule.test_intervals -v` to check drift and a repeated finish.
-5. `test_insight59` exercises literal labels, units, directed edges, numeric fidelity and round trips. `test_journey` also tests context barriers, permissions, edited approvals, invalid receipts and cancellation. `test_flow` preserves the earlier regression suite.
+The browser has no Python bridge. It uses precomputed outcomes and JavaScript calculations. The example assumes sufficient stock, a single currency, a fixed order size and no additional charges. It does not interpret arbitrary emails. The status changes illustrate a possible dispatch. The confirmation is local and disappears on reset.
 
-## Browser boundary
+Numbers in module names identify the original KIRA iterations. Keeping them makes the selected code traceable. Use [supplier_review.py](supplier_review.py) and [index.tsx](desktop-demo/src/index.tsx) as entry points.
 
-In [team.tsx](desktop-demo/src/team.tsx), the active profile selects a chat, a reporting view or a timeline. The fixture approves a specific ticket and starts two timers. The first records a mistaken proposal, the second publishes the correction from [trace.json](desktop-demo/src/trace.json). **Stop** cancels the outstanding timer. A fresh ticket is required to retry.
+## Technical lab
 
-The roster moves into a dialog up to 880 CSS pixels wide. The compact hierarchy lists reporting relationships directly. The desktop view keeps the graph. The language switch changes controls and scenario labels. The evidence table and task retain the original English values.
+Choose **Open technical lab** below the inbox. This is a separate, smaller example. [demo.py](demo.py) and [journey.py](journey.py) connect the planning, handoff and review paths.
 
-[Python selection notes](ADAPTATIONS.md) and [interface selection notes](desktop-demo/EXTRACTION.md) describe the parts of KIRA retained here.
+1. The table parser in [method59](method59.py) reads rows A through F. A and B are ready, C waits for both, D lacks a dependency, and E and F form a cycle.
+2. The request selects A. [handoff59](handoff59.py) binds the selected content, conversation and participants. Editing a source invalidates its approval. The digest checks consistency only.
+3. Mock receipts exercise validation. [criteria59](criteria59.py) corrects a proposal accepting 6 units against a minimum of 8. Beta qualifies at 9. [insight59](insight59.py) and a structured check provide another route through the input.
+4. [clock52](clock52.py) advances a reminder through a simulated clock and volatile SQLite store. No task thread starts. [teamview59](teamview59.py) tests contextual boundaries.
+5. [team.tsx](desktop-demo/src/team.tsx) displays the selected workspace. [fixture.ts](desktop-demo/src/fixture.ts) replays [trace.json](desktop-demo/src/trace.json) and handles tickets, stop and retry in memory.
+
+See [Python selection notes](ADAPTATIONS.md), [interface selection notes](desktop-demo/EXTRACTION.md) and [test examples](TESTING.md).

@@ -2,6 +2,14 @@
 
 The interface comes from the KIRA Team plugin. The upstream Hermes application, native bridge and agent runtime are outside this example.
 
+## Supplier review
+
+The project view combines original Team components with a new scenario host. The late r59 Team renderer distinguishes a reply awaiting verification from an answered one. Its long-reply position helper is retained in the technical lab. The native app remains outside this distribution.
+
+- `ReviewDesk.tsx` reuses Persona, Presence45, Dots45, TeamView59, Display38, the compact viewport hook and KIRA’s existing styles. `desk.css` adapts layout, touch targets and readable status colors. The mobile brief lists the same fields in supplier order.
+- `review.ts` uses KIRA’s activity calculation and [stored Python checks](src/reviews.json). JavaScript verifies each comparison, ranks eligible suppliers and calculates totals. The partial desktop test described below the demo is a historical summary. It supplies no inputs to the fictional exercise.
+- The original technical lab remains available below the main scenario. Its isolated host uses the same language setting, and mounting the other exercise clears the current task.
+
 ## Retained behavior
 
 Chart layout in `chart.tsx`, avatar behavior in `Motion45.tsx`, scrolling in `tail59.ts`, usage in `TurnUsage59.tsx`, structured replies in `TeamView59.tsx`, parsing in `data38.ts` and visualization in `Insight59.tsx` retain the original behavior. Retained styles include team, noir33, TeamView59, MessageTools59, results38 and insight59. Some reusable branches are outside the scenario.

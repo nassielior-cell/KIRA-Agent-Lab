@@ -4,7 +4,7 @@ Original project source code that Elior Nassi is entitled to license is offered 
 
 > This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0. If a copy of the MPL was not distributed with this file, You can obtain one at https://mozilla.org/MPL/2.0/.
 
-The [matching v1.0.0 source](https://github.com/nassielior-cell/KIRA-Agent-Lab/tree/v1.0.0) includes the [build instructions](desktop-demo/README.md). Obtain a ZIP from GitHub’s Code menu or check out that tag. When distributing a build, make the corresponding covered source available, tell recipients where to obtain it, and retain applicable notices. Published modifications to covered files must be available under the MPL. See the [license](LICENSE) for the terms.
+The [matching v1.1.0 source](https://github.com/nassielior-cell/KIRA-Agent-Lab/tree/v1.1.0) includes the [build instructions](desktop-demo/README.md). Obtain a ZIP from GitHub’s Code menu or check out that tag. When distributing a build, make the corresponding covered source available, tell recipients where to obtain it, and retain applicable notices. Published modifications to covered files must be available under the MPL. See the [license](LICENSE) for the terms.
 
 ## Scope and exceptions
 

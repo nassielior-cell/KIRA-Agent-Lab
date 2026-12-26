@@ -21,7 +21,7 @@ import {Mark45,Model46} from './Brand45'
 import './team.css'
 import './noir33.css'
 import {ConversationUsage59,TurnMeta59, type Usage59} from './TurnUsage59'
-import {watchTail59} from './tail59'
+import {watchTail59,positionTail59} from './tail59'
 const tools:Record<string,string>={files:'יצירת מסמכים',open:'פתיחת Office',team:'האצלה',web:'רשת ציבורית',sound:'צליל',alarm:'תזכורות',org:'כפיפות',chrome:'Chrome ריק'}
 // Only the live application status may be translated by its event label.
 // Transcript content is localized separately using structured receipts.
@@ -163,9 +163,9 @@ export default function Team(){
  useLayoutEffect(()=>{
     const el=scroll.current
     if(!el||!follow.current)return
-    el.scrollTop=el.scrollHeight
+    positionTail59(el,stream59.current)
     // Reflow of the approval bar and the preview can span two frames.
-    const frame=requestAnimationFrame(()=>{if(follow.current)el.scrollTop=el.scrollHeight})
+    const frame=requestAnimationFrame(()=>{if(follow.current)positionTail59(el,stream59.current)})
     return ()=>cancelAnimationFrame(frame)
  },[id,tab,history.length,s.live,s.status,panelId,!!s.ticket,locked])
  function act(op:string,extra:Record<string,unknown>={}){

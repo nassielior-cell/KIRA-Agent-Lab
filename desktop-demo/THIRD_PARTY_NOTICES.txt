@@ -1,4 +1,4 @@
-KIRA Agent Lab · Team demo · v1.0.0
+KIRA Agent Lab · Team demo · v1.1.0
 
 Elior Nassi directed the work with substantial AI assistance. Original project
 code available for licensing by Elior Nassi is offered under the Mozilla Public
@@ -10,9 +10,9 @@ License, v. 2.0. If a copy of the MPL was not distributed with this
 file, You can obtain one at https://mozilla.org/MPL/2.0/.
 
 Matching source, build instructions and license
-https://github.com/nassielior-cell/KIRA-Agent-Lab/tree/v1.0.0
-https://github.com/nassielior-cell/KIRA-Agent-Lab/tree/v1.0.0/desktop-demo
-https://github.com/nassielior-cell/KIRA-Agent-Lab/blob/v1.0.0/LICENSE
+https://github.com/nassielior-cell/KIRA-Agent-Lab/tree/v1.1.0
+https://github.com/nassielior-cell/KIRA-Agent-Lab/tree/v1.1.0/desktop-demo
+https://github.com/nassielior-cell/KIRA-Agent-Lab/blob/v1.1.0/LICENSE
 
 The Team interface comes from the KIRA extension for Hermes Agent by Nous
 Research. Runtime and native host code are outside this demo. The original

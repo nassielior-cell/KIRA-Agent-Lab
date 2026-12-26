@@ -1,4 +1,19 @@
 // SPDX-License-Identifier: MPL-2.0
+// Show a tall answer from its heading. Do not scroll a parent window,
+// focus a control or capture a user who has already scrolled away.
+export function positionTail59(view:HTMLElement,stream:HTMLElement|null) {
+ const latest=stream?.lastElementChild
+ const report=latest?.matches('article[data-message-at]')?latest.querySelector('.staff59'):null
+ if(report && view.clientHeight>0){
+   const top=view.scrollTop+report.getBoundingClientRect().top-view.getBoundingClientRect().top-view.clientTop
+   if(view.scrollHeight-view.clientHeight>top){
+     view.scrollTop=Math.max(0,top-6)
+     return
+   }
+ }
+ view.scrollTop=view.scrollHeight
+}
+
 // The scroll position after a layout change does not identify a user scroll.
 // Track the viewport and the flowing message stack, including late chart layout.
 export function watchTail59(view: HTMLElement, stream: HTMLElement, follow: {current:boolean}) {
@@ -7,7 +22,7 @@ export function watchTail59(view: HTMLElement, stream: HTMLElement, follow: {cur
    width=view.clientWidth
    height=view.clientHeight
    length=view.scrollHeight
-   if(follow.current && length>height)view.scrollTop=length
+   if(follow.current && length>height)positionTail59(view,stream)
  }
  const scrolled=()=>{
    if(width!==view.clientWidth || height!==view.clientHeight || length!==view.scrollHeight){

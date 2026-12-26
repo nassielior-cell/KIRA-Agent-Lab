@@ -1,6 +1,6 @@
 # Development setup
 
-Use a fresh checkout. The two examples can be run independently. The following versions were used for local testing on Windows.
+Use a fresh checkout. The browser and Python examples run independently. The following versions were used for local testing on Windows.
 
 ## Python path
 
@@ -14,12 +14,13 @@ In PowerShell, activate with `./.venv/Scripts/Activate.ps1`. In a POSIX shell us
 
 ```sh
 python -m pip install -r requirements.txt
+python -B supplier_review.py
 python -B demo.py
 python -B journey.py
 python -B -m unittest discover -v
 ```
 
-Only the timezone data package requires a download. If a zone cannot be found, run `python -m pip show tzdata` using the same interpreter. A separate interpreter starts with empty memory and a new schedule.
+If your terminal cannot display Unicode, enable Python UTF-8 mode before redirecting the output. Run <code>python -X utf8 -B supplier_review.py</code> for the supplier table. Only the timezone data package requires a download. If a zone cannot be found, run `python -m pip show tzdata` using the same interpreter. A separate interpreter starts with empty memory and a new schedule.
 
 ## Team interface
 

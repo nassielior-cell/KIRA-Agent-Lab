@@ -11,6 +11,7 @@ KIRA adds the work planning, handoff, review and scheduling modules to the large
 | timing59.py | Bilingual parser and wall-time rules | Removed Hermes cron integration. Parsing a phrase never triggers its associated service. |
 | clock52.py | Schedule tables, outbox, duplicate guard, controls, view, recurrence math, claim and finish | In-memory connection and fake time. Only fixture reminders, one-off edits and fixed intervals. Restricted controls. No service monitor checkpoint branch, outbox delivery, account handler, external cron, transfer, execution or recovery daemon. The store is single-process and intentionally volatile. |
 | test_insight59.py | Selected original test methods and proposal helper | Local imports. Removed tests requiring the model path. Adversarial example strings are inert rejection data. |
+| supplier_review.py, test_suppliers.py | New synthetic supplier exercise | Computes waves with workplan59 and checks two structured readings with criteria59. Browser rankings use stored Python outcomes and an independent comparison in TypeScript. |
 | journey.py, test_journey.py, probe_precision.py | New integration and regression harness | Synthetic data and fixed roles connect independent extracts. The UI has a separate bridge. |
 
 

@@ -65,3 +65,24 @@ send('send',{text:task})
 assert.ok(!read().ticket)
 un()
 console.log('Offline scenario tests passed.')
+
+import {compare, presence} from './src/review'
+for (const invalid of ['', '0', '1.2', '1e1', '-2', '15', ' 5', 'five']) {
+  assert.equal(compare(invalid, '7'), null)
+  assert.equal(compare('5', invalid), null)
+}
+for (let deadline=1; deadline<=14; ++deadline) {
+  for (let delivery=1; delivery<=14; ++delivery) {
+    const result=compare(String(deadline),String(delivery))
+    assert.ok(result)
+    const winner=delivery<=deadline ? 'Luma Bay' : deadline>=5 ? 'Bright Vale' : undefined
+    assert.equal(result.best?.name,winner)
+    assert.equal(result.best?.total,winner==='Luma Bay'?432:winner?480:undefined)
+    assert.equal(result.fixes,Number(delivery>deadline))
+    assert.equal(result.rows[3].checks[1],'unknown')
+  }
+}
+assert.deepEqual({...presence(2).modes},{inbox:'work',quotes:'work',review:'wait',lead:'wait'})
+assert.deepEqual({...presence(3).modes},{lead:'wait',review:'work'})
+assert.deepEqual({...presence(6).modes},{})
+console.log('Supplier review tests passed.')
