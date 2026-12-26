@@ -1,19 +1,23 @@
 // SPDX-License-Identifier: MPL-2.0
-import {useEffect, useLayoutEffect, useRef, useState} from 'react'
-import {Activity, Check, CircleAlert, Clock3, FileCheck2, FlaskConical, Inbox, Mail, Pause, Play,
-  ShieldCheck, UsersRound} from 'lucide-react'
+import {useEffect, useMemo, useLayoutEffect, useRef, useState} from 'react'
+import {Activity, Check, CircleAlert, Clock3, FileCheck2, Inbox, Mail, Pause, Play,
+  ShieldCheck, Users, Network, ChevronDown, MessageSquare} from 'lucide-react'
 import {Persona} from './live33'
-import {Dots45, Presence45} from './Motion45'
+import {Dots45, Mode45, Presence45} from './Motion45'
 import {TeamView59, type TeamAnswer} from './TeamView59'
 import {Display38} from './results38'
 import {useNarrow} from './small'
 import {battery, compare, days, offers, people, presence, quantity, stageSeconds, type Report} from './review'
+import {Threads44} from './Threads44'
+import {AccessPanel59} from './Access59'
+import {Mark45} from './Brand45'
+import {journal} from './journal'
 import './desk.css'
 
-type Props = {en:boolean, light:boolean, theme:()=>void, openLab:()=>void}
+type Props = {en:boolean, light:boolean, theme:()=>void}
 type Decision = 'approved'|'held'|null
 
-export default function Review({en, light, theme, openLab}:Props) {
+export default function Review({en, light, theme}:Props) {
   const t = (a:string,b:string) => en ? a : b
   const [limit, setLimit] = useState('5')
   const [first, setFirst] = useState('7')
@@ -25,9 +29,18 @@ export default function Review({en, light, theme, openLab}:Props) {
   const [edited,edit] = useState(false)
   const [quiet,silence] = useState(false)
   const narrow = useNarrow()
+  const [page,show] = useState('conversation')
+  const [selected,setSelected] = useState('lead')
+  const roster = useRef<HTMLDialogElement>(null)
+  const [hidden,hide] = useState(document.hidden)
+  useEffect(()=>{
+    const visibility=()=>hide(document.hidden)
+    document.addEventListener('visibilitychange',visibility)
+    return ()=>document.removeEventListener('visibilitychange',visibility)
+  },[])
   const running = step>0 && step<6
-  const result = compare(limit,first)
-  const {state,modes} = presence(step)
+  const result = useMemo(()=>compare(limit,first),[limit,first])
+  const {state,modes} = useMemo(()=>presence(step),[step])
   const timer = useRef({step:0,remaining:0})
   const scope = useRef<HTMLDialogElement>(null)
   const heading = useRef<HTMLHeadingElement>(null)
@@ -53,12 +66,12 @@ export default function Review({en, light, theme, openLab}:Props) {
   // A pause preserves the unelapsed part of the current stage.
   useEffect(()=>{
     if (!running) { timer.current.step=0; return }
-    if (paused) return
+    if (paused||hidden) return
     if (timer.current.step !== step) timer.current = {step,remaining:stageSeconds[step]*1000}
     const start = performance.now()
     const id = window.setTimeout(()=>setStep(step+1),timer.current.remaining)
     return ()=>{clearTimeout(id);timer.current.remaining=Math.max(0,timer.current.remaining-performance.now()+start)}
-  },[step,paused,running])
+  },[step,paused,hidden,running])
   useLayoutEffect(()=>{
     if(step>1 && step<6)return
     if(focused.current){
@@ -69,6 +82,7 @@ export default function Review({en, light, theme, openLab}:Props) {
   },[step])
   function go(next:number) {
     if(next && !canRun)return
+    route('conversation')
     cancel(next===0 && running)
     if(step===6) edit(true)
     decide(null)
@@ -175,7 +189,7 @@ export default function Review({en, light, theme, openLab}:Props) {
         'נא להשהות את ההזמנה עד לקבלת הצעות מעודכנות לאספקה תוך '+fmt(r.deadline)+'.')
     return <section id="brief">
       <div aria-live="polite">
-        <h2 id="recommendation">{summary}</h2>
+        <h2 id="recommendation">{best ? <><bdi>{best.name}</bdi> · {en?'$'+best.total:best.total+' דולר'}</> : summary}</h2>
         <p>{best?t('Lowest total meeting all three requirements. ','המחיר הנמוך ביותר שעומד בשלוש הדרישות. '):
           t('Request faster delivery before choosing. ','בקשו אספקה מהירה יותר לפני הבחירה. ')}
           {t('24 lights · 8 h minimum · due within ','24 מנורות · לפחות 8 שעות · אספקה תוך ')}{fmt(r.deadline)}</p>
@@ -200,27 +214,84 @@ export default function Review({en, light, theme, openLab}:Props) {
       <details><summary>{t('Review trail and original messages','תהליך הבדיקה והודעות המקור')}</summary><p>{conflict(r)}</p>{messages(r)}{inbox(false)}</details>
     </section>
   }
+  const active = staff.find(member=>member.id===selected) || staff[0]
+  const route=(next:string,id='lead')=>{
+    roster.current?.close()
+    setSelected(id)
+    show(next)
+    window.scrollTo(0,0)
+  }
+  const team=<aside>
+    <div className="kline"><strong className="logo33"><Users size={17}/>{t('Team','הצוות')}</strong>
+      {narrow&&<button onClick={()=>roster.current?.close()}>{t('Close','סגירה')} ×</button>}
+    </div>
+    {staff.map((a,i)=><button className="krow" id={'member-'+a.id} data-activity={modes[a.id]||undefined} key={a.id}
+      aria-pressed={a.id===selected} onClick={()=>route('conversation',a.id)}>
+      <span className="presence54"><Persona size={38} p={a}/>{!paused&&<Dots45 id={a.id}/>}</span>
+      <span><b>{a.name}</b><small>{roles[i]}</small>
+        <small>{paused?t('Paused','מושהה'):<Mode45 id={a.id}>{i===0?t('Team lead','ראש הצוות'):step===6?t('Done','הושלם'):t('Available','זמין')}</Mode45>}</small>
+      </span>
+    </button>)}
+    <button className="motion33" aria-pressed={quiet} onClick={()=>silence(!quiet)}><Activity size={15}/>
+      {quiet?t('Enable motion','הפעלת תנועה'):t('Reduce motion','הפחתת תנועה')}</button>
+  </aside>
+  const isLead=selected==='lead'
+  const trail=result?journal(result,step,en,decision):[]
+  const current=trail.filter(x=>x.src===selected||x.dst===selected)
+  const userTask=t('Review my unread emails, flag urgent tasks and compare supplier quotes. Draft a reply for my approval.',
+    'עברו על המיילים החדשים, סמנו משימות דחופות והשוו הצעות מחיר. הכינו טיוטת תשובה לאישורי.')
+  const agent=staff.indexOf(active)
+  const tab=(key:string,label:string,Icon:typeof Activity)=><button id={key} aria-pressed={page===key&&(key!=='conversation'||isLead)} onClick={()=>route(key)}>
+    <Icon size={15}/>{label}</button>
+  const rule={scope:'sample',actor:'lead',action:t('Read the sample quotes','קריאת הצעות הדוגמה'),resource:['inbox','quotes','review'],
+    service:t('Fictional mail','דואר לדוגמה'),account:t('Event desk','צוות האירוע'),members:[]}
   return <Presence45 s={state} quiet={quiet||paused} en={en}>
-    <section className="kteam noir33" id="workspace" data-step={step} dir={en?'ltr':'rtl'}>
-      {!narrow&&<aside><div className="kline"><b className="logo33"><UsersRound size={19}/>{t('Team','צוות')}</b></div>
-        {staff.map(({id,name},i)=><button key={id} className="krow" onClick={openAccess}>
-          <span className="presence54">{face(id,40)}{!paused&&<Dots45 id={id}/>}</span>
-          <span><b>{name}</b><small>{roles[i]}</small>
-            {running && <small className="mode">{paused?t('Paused','מושהה'):modes[id]==='wait'?t('Waiting','ממתין'):
-              modes[id]?t('Working','בעבודה'):step===1?t('Assigned','הוקצה'):t('Done','הושלם')}</small>}</span>
-        </button>)}
-        <div className="sideNote"><ShieldCheck size={19}/><p>{t('Read and analyze only. No mail account or model connected.',
-          'קריאה וניתוח בלבד. אין חיבור לחשבון דואר או למודל.')}</p></div>
-      </aside>}
+    <section className={'kteam noir33'+(quiet||paused?' quiet33':'')} id="workspace" data-step={step} dir={en?'ltr':'rtl'} lang={en?'en':'he'}>
+      {narrow?<dialog ref={roster} className="roster" aria-label={t('Team','צוות')}>{team}</dialog>:team}
       <main>
         <div className="desk">
-          <div className="head33">{face('lead',43)}
-            <div><strong>{t('Lead','ראש הצוות')}</strong>
-              <small>{step===6?t('Decision brief','סיכום להחלטה'):running?t('Team activity','פעילות צוות'):t('New request','בקשה חדשה')}</small></div>
-            <button id="access" onClick={openAccess}><ShieldCheck size={17}/>{t('Team & access','צוות והרשאות')}</button>
-          </div>
-          {step!==6&&<div id="request" className="kquestion">{t('Review my unread emails, flag urgent tasks and compare supplier quotes. Draft a reply for my approval.',
-            'עברו על המיילים החדשים, סמנו משימות דחופות והשוו הצעות מחיר. הכינו טיוטת תשובה לאישורי.')}</div>}
+          <header>
+            <div className="head33">
+              {narrow&&<button id="roster" aria-haspopup="dialog" onClick={()=>roster.current?.showModal()}><Users size={17}/>{t('Team','צוות')}</button>}
+              <span className="presence54">{face(active.id,43)}{!paused&&<Dots45 id={active.id}/>}</span>
+              <div><strong>{active.name}</strong><small>{paused?t('Paused','מושהה'):<Mode45 id={active.id}>{t('Available','זמין')}</Mode45>}</small></div>
+              <details className="model33">
+                <summary><Mark45 id="local" size={17}/>{t('Offline','ללא רשת')}<ChevronDown size={14}/></summary>
+                <div className="drop33">
+                  <b>{t('Model routing','ניתוב מודלים')}</b>
+                  <p>{t('The desktop supports local model selection. This example runs without a model or provider. No messages leave this tab.',
+                    'ביישום המחשב אפשר לבחור מודל מקומי. בדוגמה אין מודל או ספק פעיל. ההודעות נשארות בלשונית.')}</p>
+                </div>
+              </details>
+            </div>
+            <nav className="kline" aria-label={t('Workspace','סביבת עבודה')}>
+              {tab('conversation',t('Lead chat','שיחת צוות'),MessageSquare)}
+              {tab('threads',t('Communication','תקשורת'),Activity)}
+              {tab('reporting',t('Hierarchy','היררכיה'),Network)}
+              <button id="access" onClick={openAccess}><ShieldCheck size={15}/>{t('Team & access','צוות והרשאות')}</button>
+            </nav>
+          </header>
+          {page==='threads' ? <div className="screen33">
+            <p>{t('Sample timeline · Open an event to read the message.','ציר זמן לדוגמה · פתחו אירוע כדי לקרוא את ההודעה.')}</p>
+            <Threads44 profiles={staff} en={en} locked busy={running} events={trail} problem={false}
+              act={(op)=>{if(op==='stop')go(0)}} edit={()=>{}} job44="lights"/>
+            <button className="kprimary" onClick={()=>route('conversation')}>{t('Back to Lead','חזרה לראש הצוות')}</button>
+          </div> : page==='reporting'?<section className="screen33 org32">
+            <h2>{t('Reporting to Lead','כפיפות לראש הצוות')}</h2>
+            <p>{t('Inbox and Quotes work in parallel. Review needs both replies before Lead can draft.','הדואר והצעות המחיר נבדקים במקביל. בקרת איכות זקוקה לשתי התשובות לפני שראש הצוות יכין טיוטה.')}</p>
+            {staff.slice(1).map((p,i)=><button key={p.id} className="roleLine" onClick={()=>route('conversation',p.id)}>
+              {face(p.id)}<strong>{p.name}</strong><span>{roles[i+1]}</span></button>)}
+          </section>:!isLead?<section className="screen33">
+            <h2>{roles[agent]}</h2>
+            <p>{access[agent]}</p>
+            {current.length?current.map(e=><article key={e.seq}>
+              <div className="kline">{face(e.src,24)}<b>{staff.find(a=>a.id===e.src)?.name}</b><small>{e.at.slice(11)}</small></div>
+              <p className={e.src===active.id?'kreply':'kquestion'}>{e.body}</p></article>):
+              <p className="kquestion">{t('No assignment yet. Start the review in Lead chat.','אין עדיין משימה. התחילו את הבדיקה בשיחת הצוות.')}</p>}
+            <button className="kprimary" onClick={()=>route('conversation')}>{t('Back to Lead','חזרה לראש הצוות')}</button>
+          </section>:<article data-message-at="sample">
+            {step!==6&&<div id="request" className="kquestion">{userTask}</div>}
+
           <div className="actions">
             <h1 ref={heading} tabIndex={-1}>{running?<Activity/>:step===6?<FileCheck2/>:<Mail/>}
               {running?t('Team activity','פעילות הצוות'):step===6?t('Event lighting brief','סיכום תאורה לאירוע'):t('Event lighting','תאורה לאירוע')}</h1>
@@ -238,23 +309,16 @@ export default function Review({en, light, theme, openLab}:Props) {
           {!allowed&&<p className="error" role="alert"><CircleAlert size={17}/> {t('Review blocked. Allow reading in Team & access.','הבדיקה חסומה. הפעילו קריאה בצוות והרשאות.')}</p>}
           {cancelled&&<p role="status">{t('Review cancelled. Your inputs are intact.','הבדיקה בוטלה. הנתונים נשמרו.')}</p>}
           {step===0 ? inbox(true) : result && (running ? progress(result) : brief(result))}
+          </article>}
           <div className="footnote">
             <p>{t('Python checked each input pair offline. The browser ranks matching offers. Messages and team activity are simulated.',
               'כל צמד ערכים נבדק מראש בפייתון. הדפדפן מדרג את ההצעות המתאימות. ההודעות ופעילות הסוכנים מדומות.')}</p>
             <div className="kline">
-              <a href="https://github.com/nassielior-cell/KIRA-Agent-Lab/tree/v1.1.0">{t('Source','קוד מקור')}</a>
+              <a href="https://github.com/nassielior-cell/KIRA-Agent-Lab/tree/v1.2.0">{t('Source','קוד מקור')}</a>
               <a href="THIRD_PARTY_NOTICES.txt">{t('Licenses','רישיונות')}</a>
               <button onClick={theme}>{light?t('Dark mode','מצב כהה'):t('Light mode','מצב בהיר')}</button>
-              <button aria-pressed={quiet} onClick={()=>silence(!quiet)}>{t('Reduce motion','הפחתת תנועה')}</button>
-              {!running&&<button id="lab" onClick={openLab}><FlaskConical size={16}/>{t('Open technical lab','למעבדה הטכנית')}</button>}
+
             </div>
-            <details id="history">
-              <summary>{t('What happened in a real desktop run?', 'מה קרה בהרצה אמיתית של יישום המחשב?')}</summary>
-              <p>{t('26 December 2026 · In a separate desktop test, Lead asked two team members to check their assigned roles. After one approval, both workers ran in parallel via Hermes Agent with local Qwen3.5 9B. Each role lookup returned a reply that matched its source. The run recorded eleven local calls and zero cloud calls.',
-                '26 בדצמבר 2026 · בבדיקה נפרדת ביישום השולחני ביקש ראש הצוות משני סוכנים לבדוק את תפקידיהם. אחרי אישור אחד הם פעלו במקביל באמצעות Hermes Agent ומודל מקומי Qwen3.5 9B. כל אחד החזיר תשובה שתאמה לרישום שלו. נרשמו 11 קריאות מקומיות ואפס קריאות לענן.')}</p>
-              <p>{t('Coverage was partial. Other members were outside the allowed scope, disabled or in testing. Both replies survived a restart. A follow-up asking for a list in English went to the wrong tool and failed the evidence check. This summary omits the private conversation. The supplier exercise above is a separate simulation.',
-                'הכיסוי היה חלקי. יתר חברי הצוות היו מחוץ להיקף המותר, מושבתים או בבדיקה. שתי התשובות נשמרו אחרי הפעלה מחדש. בקשת המשך לרשימה באנגלית נותבה לכלי שגוי ונפסלה בבדיקת המקורות. תוכן השיחה פרטי. תרחיש הספקים הוא הדמיה נפרדת.')}</p>
-            </details>
           </div>
         </div>
       </main>
@@ -265,6 +329,12 @@ export default function Review({en, light, theme, openLab}:Props) {
           {t('Allow sample mail analysis','לאפשר ניתוח דואר לדוגמה')}</label>}
         <p>{t('Simulated access. No accounts, sending or orders. Change permissions before a run.',
           'הרשאות מדומות. אין חשבונות, שליחה או הזמנות. אפשר לשנות הרשאות לפני ההפעלה.')}</p>
+        <details>
+          <summary>{t('View rule · read only','תצוגת הרשאה לקריאה בלבד')}</summary>
+          <AccessPanel59 en={en} sessionId="sample" people={staff} waiting={true}
+            panel={{version:1,rules:[{...rule,id:'read',at:'2026-12-01T13:00',mode:allowed?'task':'block'}],events:[]}}
+            act={()=>{}}/>
+        </details>
         <button className="kprimary" id="close" onClick={()=>scope.current?.close()}>{t('Close','סגירה')}</button>
       </dialog>
     </section>

@@ -32,3 +32,17 @@ for (const video of document.querySelectorAll('video')) {
     if (other !== video) other.pause();
   });
 }
+
+// Resolve bookmarks saved before the experiments moved to their own page.
+function openSection() {
+  const name = location.hash.slice(1)
+  const panel = document.getElementById(name)
+  if (panel) {
+    const button = [...document.querySelectorAll('button[aria-controls]')].find(b => b.getAttribute('aria-controls') === name)
+    if (button) { button.click(); panel.scrollIntoView() }
+  } else if (document.querySelector('#watch') && /^(journey|trace|film|road[0-3]|step[0-4]|gallery[0-9]{1,2})$/.test(name)) {
+    location.replace('archive.html#' + name)
+  }
+}
+window.addEventListener('hashchange', openSection)
+openSection()

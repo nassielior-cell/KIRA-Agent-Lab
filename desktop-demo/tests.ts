@@ -86,3 +86,17 @@ assert.deepEqual({...presence(2).modes},{inbox:'work',quotes:'work',review:'wait
 assert.deepEqual({...presence(3).modes},{lead:'wait',review:'work'})
 assert.deepEqual({...presence(6).modes},{})
 console.log('Supplier review tests passed.')
+
+import {journal} from './src/journal'
+const original=compare('5','7')!
+const parallel=journal(original,2,true,null)
+assert.deepEqual(parallel.filter(row=>row.kind==='request').map(row=>row.dst),['inbox','quotes'])
+assert.equal(parallel[1].at,parallel[2].at)
+const events=journal(original,3,true,null)
+assert.deepEqual(events.slice(-3).map(row=>row.kind),['reply','reply','request'])
+assert.equal(events.at(-1)?.dst,'review')
+assert.equal(journal(original,6,true,null).at(-1)?.body,'Bright Vale · $480')
+assert.equal(journal(compare('5','4')!,6,false,null).at(-1)?.body,'Luma Bay · $432')
+assert.equal(journal(compare('2','4')!,6,true,'held').at(-2)?.body,'No confirmed match')
+assert.equal(journal(original,6,false,'approved').at(-1)?.body,'אושר מקומית')
+console.log('Thread reconstruction tests passed.')

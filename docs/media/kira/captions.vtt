@@ -1,62 +1,62 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:05.000 line:1
-KIRA, compare four quotes
-and draft a reply by 2 pm.
+00:00:00.000 --> 00:00:05.000 line:85%
+Compare four quotes for 24 lights.
+Prepare a reply for my approval.
 
-00:00:05.000 --> 00:00:10.000 line:1
-The brief calls for 24 lights,
-eight hours per charge and five days.
+00:00:05.000 --> 00:00:10.000 line:85%
+We need eight hours of battery life
+and delivery within five days.
 
-00:00:10.000 --> 00:00:15.000 line:1
-These are sample messages.
-The team can read and draft only.
+00:00:10.000 --> 00:00:15.000 line:85%
+The team can read these sample messages
+and prepare a draft. Sending is off.
 
-00:00:15.000 --> 00:00:18.000 line:1
-The lead assigns the work
-and waits for a separate review.
+00:00:15.000 --> 00:00:18.000 line:85%
+The lead assigns two jobs.
+Review needs both results.
 
-00:00:18.000 --> 00:00:23.000 line:1
-Two roles work in parallel.
-One finds deadlines, one prices the order.
+00:00:18.000 --> 00:00:23.000 line:85%
+Inbox checks the deadline while
+Quotes calculates the total cost.
 
-00:00:23.000 --> 00:00:28.000 line:1
-A mistake slips in. The $432 offer
-is marked on time.
+00:00:23.000 --> 00:00:27.000 line:85%
+The first pass puts Luma Bay on time.
+Check that claim against the offer.
 
-00:00:28.000 --> 00:00:32.000 line:1
-Review checks the original message.
-Seven days misses the five-day limit.
+00:00:27.000 --> 00:00:31.000 line:85%
+Follow the handoff. Review checks
+the claim against the source.
 
-00:00:32.000 --> 00:00:35.000 line:1
-The lead combines the corrections
-into one decision brief.
+00:00:31.000 --> 00:00:35.000 line:85%
+Seven days is two days too late.
+Review rules out the cheapest quote.
 
-00:00:35.000 --> 00:00:41.000 line:1
-Bright Vale meets all three requirements.
-The total for 24 lights is $480.
+00:00:35.000 --> 00:00:40.000 line:85%
+Bright Vale meets every requirement.
+24 lights cost $480.
 
-00:00:41.000 --> 00:00:46.000 line:1
-Pine Arc falls short by two hours.
-Opal Run still owes a battery rating.
+00:00:40.000 --> 00:00:45.000 line:85%
+Pine Arc runs for only six hours.
+Opal Run has no battery rating yet.
 
-00:00:46.000 --> 00:00:52.000 line:1
-What if Luma Bay can deliver sooner?
+00:00:45.000 --> 00:00:51.000 line:85%
+What if Luma Bay delivers sooner?
 Change seven days to four.
 
-00:00:52.000 --> 00:00:57.000 line:1
-The browser ranks the offers again
-using checks run offline in Python.
+00:00:51.000 --> 00:00:55.000 line:85%
+Check the figures again.
+The deadline stays at five days.
 
-00:00:57.000 --> 00:01:02.000 line:1
-Luma Bay now qualifies at $432.
-That saves $48 for the same quantity.
+00:00:55.000 --> 00:00:59.000 line:85%
+Luma Bay qualifies at $432.
+That saves $48 on the same order.
 
-00:01:02.000 --> 00:01:07.000 line:1
-Switch to Hebrew. The same decision
-and its evidence stay together.
+00:00:59.000 --> 00:01:04.000 line:85%
+Switch to Hebrew. The decision
+and the revised draft stay together.
 
-00:01:07.000 --> 00:01:13.000 line:1
-I review the new draft and approve it.
-Nothing is sent or ordered.
+00:01:04.000 --> 00:01:09.000 line:85%
+Approve the draft locally.
+No order or message leaves this tab.
 

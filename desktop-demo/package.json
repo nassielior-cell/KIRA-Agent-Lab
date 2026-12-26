@@ -3,7 +3,9 @@
   "name": "kira-team-isolated-demo",
   "scripts": {
     "test": "esbuild tests.ts --platform=node --bundle --format=esm --jsx=automatic --loader:.css=empty --packages=external --outfile=dist/tests.mjs && node dist/tests.mjs",
-    "build": "esbuild src/index.tsx --bundle --jsx=automatic --minify --outdir=dist --legal-comments=eof"
+    "build": "esbuild src/index.tsx --bundle --jsx=automatic --minify --outdir=dist --legal-comments=eof",
+    "verify": "npm run build && node sync.mjs",
+    "publish-demo": "npm run build && node sync.mjs --write"
   },
   "dependencies": {
     "esbuild": "0.25.12",

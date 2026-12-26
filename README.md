@@ -2,7 +2,9 @@
 
 I started KIRA to give several AI agents one desktop workspace. I wanted to assign work, limit what each agent could do and review their answers in English or Hebrew. KIRA extends [Hermes Agent by Nous Research](https://github.com/NousResearch/hermes-agent).
 
-**[Try the demo in your browser](https://nassielior-cell.github.io/KIRA-Agent-Lab/demo/)** · [Watch the walkthrough](https://nassielior-cell.github.io/KIRA-Agent-Lab/#watch) · [Project overview](https://nassielior-cell.github.io/KIRA-Agent-Lab/) · [Source release](https://github.com/nassielior-cell/KIRA-Agent-Lab/releases/tag/v1.1.0)
+**[Try the demo in your browser](https://nassielior-cell.github.io/KIRA-Agent-Lab/demo/)** · [Watch the walkthrough](https://nassielior-cell.github.io/KIRA-Agent-Lab/#watch) · [Project overview](https://nassielior-cell.github.io/KIRA-Agent-Lab/) · [Source release](https://github.com/nassielior-cell/KIRA-Agent-Lab/releases/tag/v1.2.0)
+
+[Engineering archive](https://nassielior-cell.github.io/KIRA-Agent-Lab/archive.html) · Earlier interfaces, component films and research results.
 
 ## Start here
 
@@ -13,6 +15,8 @@ Try **Edit inputs**. Change Luma Bay’s delivery time from 7 days to 4 and choo
 ![Inbox and Quotes work in parallel while Review waits for the deadline and totals](docs/media/kira/team.jpg)
 
 The demo runs selected KIRA Desktop components. Python generated the plan and checked every supported pair of delivery times and deadlines. The browser checks the figures again, ranks eligible offers and assembles the brief. Agent messages and permissions are simulated. No model, email account, order or external service is involved.
+
+The workspace combines selected React components from KIRA Desktop with a browser adapter. Open **Communication** to inspect the simulated handoffs, then return to **Lead chat**. [ReviewDesk](desktop-demo/src/ReviewDesk.tsx) connects the quote check to the UI. [The event adapter](desktop-demo/src/journal.ts) supplies the thread. Run `npm run verify` in `desktop-demo` after installing its dependencies to check the published build.
 
 ## Read and run the code
 

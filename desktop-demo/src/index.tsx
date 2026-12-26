@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MPL-2.0
 import {createRoot} from 'react-dom/client'
-import {useLayoutEffect, useState} from 'react'
+import {useLayoutEffect, useState, useEffect} from 'react'
 import Team from './team'
 import {memory} from './memory'
 import {useEnglish46} from './Copy46'
@@ -9,7 +9,12 @@ import Review from './ReviewDesk'
 
 function Workspace() {
   const en = useEnglish46()
-  const [lab, setLab] = useState(false)
+  const [lab, setLab] = useState(location.hash==='#lab')
+  useEffect(()=>{
+    const change = () => setLab(location.hash==='#lab')
+    window.addEventListener('hashchange',change)
+    return ()=>window.removeEventListener('hashchange',change)
+  },[])
   const [revision, setRevision] = useState(0)
   const [light, setLight] = useState(false)
   useLayoutEffect(() => {
@@ -25,14 +30,14 @@ function Workspace() {
   }
   return <>
     <div id="notice">
-      <b dir="ltr">KIRA Desktop</b>
+      <b dir="ltr">{lab?"KIRA · Engineering Archive":"KIRA Desktop"}</b>
       <span>{en ? 'Synthetic inbox · Simulated agents' : 'תיבה לדוגמה · סוכנים מדומים'}</span>
       {!lab&&<button id="language" type="button" lang={en?'he':'en'} onClick={changeLanguage}>{en?'עברית':'English'}</button>}
       <button id="reset" type="button" onClick={()=>{setRevision(x=>x+1);window.scrollTo(0,0)}}>{en?'Reset':'איפוס'}</button>
-      {lab&&<button id="product" onClick={()=>setLab(false)}>{en?'Back to inbox':'חזרה לדואר'}</button>}
+      {lab&&<button id="product" onClick={()=>location.hash='conversation'}>{en?'Back to inbox':'חזרה לדואר'}</button>}
     </div>
     {lab ? <Team key={revision}/> : <Review key={revision} en={en} light={light}
-      theme={()=>setLight(!light)} openLab={()=>{setLab(true);window.scrollTo(0,0)}}/>}
+      theme={()=>setLight(!light)}/>}
   </>
 }
 createRoot(document.getElementById('root')!).render(<Workspace/>)

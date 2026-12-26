@@ -7,8 +7,17 @@ The interface comes from the KIRA Team plugin. The upstream Hermes application, 
 The project view combines original Team components with a new scenario host. The late r59 Team renderer distinguishes a reply awaiting verification from an answered one. Its long-reply position helper is retained in the technical lab. The native app remains outside this distribution.
 
 - `ReviewDesk.tsx` reuses Persona, Presence45, Dots45, TeamView59, Display38, the compact viewport hook and KIRA’s existing styles. `desk.css` adapts layout, touch targets and readable status colors. The mobile brief lists the same fields in supplier order.
-- `review.ts` uses KIRA’s activity calculation and [stored Python checks](src/reviews.json). JavaScript verifies each comparison, ranks eligible suppliers and calculates totals. The partial desktop test described below the demo is a historical summary. It supplies no inputs to the fictional exercise.
-- The original technical lab remains available below the main scenario. Its isolated host uses the same language setting, and mounting the other exercise clears the current task.
+- `review.ts` uses KIRA’s activity calculation and [stored Python checks](src/reviews.json). JavaScript verifies each comparison, ranks eligible suppliers and calculates totals. The historical desktop test in the engineering archive is separate. It supplies no inputs to the fictional exercise.
+- The original technical lab remains at the separate `#lab` route. Its isolated host uses the same language setting, and mounting the other exercise clears the current task.
+
+## December renderer update
+
+The supplier host adapts the r59 Team plugin layout with a selected role, a persistent list of teammates, the conversation, navigation, reply list, event history and local permissions. Its role order stays fixed while work changes so a keyboard or pointer user does not lose a target. The desktop can reorder active roles. The avatar and status engine receives the actual planned dependency levels with simulated progress. The standalone brief and editable inbox belong to the browser example. The full desktop has a composer, project navigation, model selection and connected tools that the example omits.
+
+- [AccessPanel59](src/Access59.tsx) is the original search and rule viewer in a read-only adapter. The separate approval card in that module is outside the supplier path. The sample read checkbox changes eligibility locally.
+- [journal.ts](src/journal.ts) creates fictional events for the current inputs and stage. [Threads44](src/Threads44.tsx) renders them with the original filters and updated pending-denial handling. Attachment and note entry stay outside the example.
+- The updated long-reply scroll anchor in [tail59.ts](src/tail59.ts) belongs to the archived chat. The main example uses the newer [Team table styles](src/TeamView59.css).
+- [sync.mjs](sync.mjs) checks both generated assets, index and notices against the distribution. React source in this directory is the only editing target for the demo.
 
 ## Retained behavior
 

@@ -97,7 +97,9 @@ export function Threads44({job44,historyJob,openable,en,profiles,busy,act,edit,e
  <div className="columns44"><section><div className="kline">{filtered.length===1?t('שרשור אחד','1 thread'):filtered.length+' '+t('שרשורים','threads')}<button disabled={!page} onClick={()=>{select('');move(page-1)}}>−</button>{page+1}<button disabled={(page+1)*20>=filtered.length} onClick={()=>{select('');move(page+1)}}>+</button></div>
  {filtered.slice(page*20,page*20+20).map(([k,ev])=>{
  // Notes and links to later work never change the outcome of this job.
- const last=ev.filter(x=>x.kind==='result'||x.kind==='resume').at(-1)??ev.filter(x=>x.kind!=='note').at(-1)??ev[0],n=pending(ev).length
+ const previous=ev.filter(x=>x.kind==='result'||x.kind==='resume').at(-1)??ev.filter(x=>x.kind!=='note').at(-1)??ev[0],n=pending(ev).length
+ const denial=previous.state==='pending'?ev.filter(x=>x.seq>previous.seq&&x.kind==='approval'&&x.src==='user'&&['deny','expired'].includes(x.body)).at(-1):undefined
+ const last=denial?{...denial,state:'blocked'}:previous
  return <button className="thread44" key={k} aria-pressed={k===key} onClick={()=>{if(!live)select(k)}}>
  <b dir="auto">{title(ev).slice(0,94)}</b>
  <small>{last.at.slice(0,16).replace('T',' ')} · {busy&&job44===k&&n?n+' ↔':last.kind==='legacy'?t('ארכיון','Archive'):last.state==='running'&&(!busy||job44!==k)?t('אין אישור סיום','Unconfirmed'):en?last.state:states[last.state]||last.state}</small></button>})}
